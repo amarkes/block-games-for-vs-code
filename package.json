@@ -1,0 +1,39 @@
+{
+  "name": "vscode-tetris",
+  "displayName": "Tetris",
+  "description": "Play Tetris inside VS Code",
+  "version": "1.0.0",
+  "publisher": "antonio-neto",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Other"],
+  "keywords": ["tetris", "game", "fun"],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "tetris.start",
+        "title": "Tetris: Start Game"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "tetris.start",
+        "key": "ctrl+shift+t",
+        "mac": "cmd+shift+t"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@types/node": "^20.0.0",
+    "typescript": "^5.3.0"
+  }
+}
