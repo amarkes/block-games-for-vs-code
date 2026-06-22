@@ -160,9 +160,9 @@
     <div class="panel" id="controls">
       <h3>Controls</h3>
       <span>← →</span> Move<br>
-      <span>↑ / Z</span> Rotate<br>
+      <span>↑ / Space / Z</span> Rotate<br>
       <span>↓</span> Soft drop<br>
-      <span>Space</span> Hard drop<br>
+      <span>Shift</span> Hard drop<br>
       <span>C</span> Hold<br>
       <span>P</span> Pause<br>
     </div>
@@ -478,7 +478,7 @@
   document.addEventListener('keydown', (e) => {
     if (!running && !gameOver) return;
     if (gameOver) {
-      if (e.code === 'Enter' || e.code === 'Space') startGame();
+      if (e.code === 'Enter') startGame();
       return;
     }
 
@@ -504,6 +504,7 @@
         }
         break;
       case 'ArrowUp':
+      case 'Space':
       case 'KeyZ': {
         const dir = e.code === 'KeyZ' ? -1 : 1;
         const rotated = rotate(piece.matrix, dir);
@@ -511,7 +512,8 @@
         if (kick) { piece.matrix = rotated; piece.x = kick.x; piece.y = kick.y; }
         break;
       }
-      case 'Space': {
+      case 'ShiftLeft':
+      case 'ShiftRight': {
         const gy = ghostY();
         score += (gy - piece.y) * 2;
         piece.y = gy;
