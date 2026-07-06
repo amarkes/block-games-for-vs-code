@@ -2,7 +2,7 @@
   "name": "vscode-tetris",
   "displayName": "Tetris",
   "description": "Play Tetris inside VS Code",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "publisher": "antonio-neto",
   "engines": {
     "vscode": "^1.85.0"
